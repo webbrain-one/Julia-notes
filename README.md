@@ -1,3 +1,5 @@
+
+
 # Julia-notes
 Julia学习笔记，起源于： https://github.com/eschnett/2018-computational-physics-course 
 随着使用过程逐渐增加内容。
@@ -20,7 +22,7 @@ https://juliadocs.github.io/Julia-Cheat-Sheet/ cheat sheet，可以不时地去�
 ### 运行一个jl脚本
 见 “用Julia编程” https://github.com/yuanchuanzou/Julia-notes#%E7%94%A8julia%E7%BC%96%E7%A8%8B
 
-### 进入和退出packge模式
+### 进入和退出package模式
 进入"]"
 退出 “Backspace”
 
@@ -52,7 +54,7 @@ https://github.com/JuliaCI/BenchmarkTools.jl
 ### Calculus 微分积分
 https://github.com/JuliaMath/Calculus.jl
 
-### CAS 针对csv文件的读写
+### CSV.jl 针对csv文件的读写
 https://github.com/JuliaData/CSV.jl
 
 ### Cosmology.jl 计算宇宙学距离
@@ -143,8 +145,8 @@ https://github.com/JuliaStats
 4. 在test文件夹下新建runtests.jl, 内容为 
 using aaa
 @show greet()
-5. 回到julia的pkg模式， 输入activite . (以后每次都在aaa文件夹下打开Julia)
-6. pkg模型输入 test，就自动执行，不过很慢
+5. 回到julia的pkg模式， 输入activate . (以后每次都在aaa文件夹下打开Julia)
+6. pkg模式输入 test，就自动执行，不过很慢
 
 ### 用Julia编程
 本来runtests.jl就可以用来编程了，想做什么都在这上面写，但是每次在pkg模式下速度特别慢，它要每次都重新载入各种包的。
@@ -180,4 +182,3 @@ end
 ```
 原因是这是主程序中，然后主程序的“tp3 = P2[1]”把它当成了global的，但是在for里边被当成local的。结果就会显示说在“global(tp3) = tp3 + P2[i]”如果变成“tp3 = tp3 + P2[i]”就会显示错误说tp3没有定义。但加个global也太难看了。
 解决办法是把这段程序包到一个function里边去。在function里边，就不需要定义global了。
-
